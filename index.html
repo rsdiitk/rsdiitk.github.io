@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSD 2027 | Research Scholars' Day, Earth Sciences, IIT Kanpur</title>
 <meta name="description" content="Research Scholars' Day 2027, Department of Earth Sciences, IIT Kanpur. 28 February 2027. Abstracts due 20 January 2027.">
@@ -330,10 +331,12 @@
     <summary>Already submitted? Get your edit link</summary>
     <p class="lead" style="font-size:15px;margin-top:8px">Your acknowledgement email contains a personal link to edit your submission. Lost it? Enter your IITK email and we will send it again (only to that address).</p>
     <div class="row"><input type="email" id="lostemail" placeholder="yourid@iitk.ac.in"><button class="btn sm" type="button" onclick="resend()">Email me my link</button></div>
+    <div class="capbox" id="capbox2" style="display:none;margin-top:12px"></div>
     <div class="lmsg" id="lostmsg"></div>
   </details>
   <form id="f" onsubmit="send(event)">
     <input type="hidden" name="token" value="">
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="card fcard">
       <div class="fh"><span class="num">1</span>About you</div>
       <div class="fgrid">
@@ -367,6 +370,7 @@
       <div class="file"><input type="file" name="pdf" accept="application/pdf,.pdf" required></div>
       <label id="doclabel">Word file <small>(optional, .docx)</small></label>
       <div class="file"><input type="file" name="doc" accept=".doc,.docx"></div>
+      <div class="capbox" id="capbox" style="display:none;margin-top:18px"></div>
       <button class="btn sendbtn" id="btn" type="submit">Submit abstract</button>
       <div id="msg" class="msg" aria-live="polite"></div>
       <p class="note">You will get an acknowledgement with a submission ID at your IITK email.</p>
@@ -374,7 +378,11 @@
   </form>
 
   <div class="card done" id="done" role="status" aria-live="polite">
-    <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="tick" id="d-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="tick mail" id="d-mail" style="display:none;background:var(--navy)"><svg viewBox="0 0 24 24" style="stroke-dashoffset:0;animation:none"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+    <div id="d-pending" style="display:none"><h3>Check your email</h3><p class="lead" style="margin:10px auto 0;text-align:center;max-width:560px" id="d-pmsg"></p>
+      <p class="next">Did not get it? Look in the spam folder, or use "Already submitted? Get your edit link" with the same address. The link expires after 48 hours.</p></div>
+    <div id="d-ok">
     <h3>Abstract received</h3>
     <p class="lead" style="margin:8px auto 0">Thank you for submitting to Research Scholars' Day 2027.</p>
     <div class="sid" id="d-id">RSD27-000</div>
@@ -389,7 +397,7 @@
     <p class="next">You will hear in early February whether your abstract is selected for an oral or a poster presentation. Need to change something later? Use the edit link in your acknowledgement email, any time before 20 January.</p>
     <div class="dbtns">
       <a class="btn" href="#top">Back to the RSD page</a>
-      <button class="btn light" type="button" onclick="again()">Edit this submission</button>
+    </div>
     </div>
   </div>
 </section>
@@ -471,10 +479,13 @@
     try { data.pdf=await readFile(f.pdf); data.doc=await readFile(f.doc); }
     catch(err){ done(); show('err', err.message==='big' ? 'Each file must be 10 MB or smaller.' : 'Could not read the file. Please try again.'); return; }
     try {
+      data.captcha = capToken('capbox');
       var resp = await fetch(ENDPOINT, {method:'POST', body:JSON.stringify(data)});
       var r = await resp.json();
       done();
-      if (r.ok) { confirmDone(r, data); f.pdf.value=''; f.doc.value=''; if (r.token) setEditMode(r.token, r.id); }
+      capReset('capbox');
+      if (!r.ok && r.needCaptcha) { await capShow('capbox'); show('err', r.message); return; }
+      if (r.ok && r.pending) { showPending(r); f.reset(); } else if (r.ok) { confirmDone(r, data); f.reset(); }
       else show('err', r.message);
     } catch(err) { done(); show('err','Could not reach the submission server. Please check your connection and try again.'); }
   }
@@ -515,7 +526,7 @@
     document.getElementById('lost').style.display = 'none';
   }
   (async function loadEdit(){
-    var t = new URLSearchParams(location.search).get('edit');
+    var t = new URLSearchParams(location.search).get('edit'); try { t = t || sessionStorage.getItem('rsdEdit'); } catch(x){}
     if (!t) return;
     var eb = document.getElementById('editbar');
     eb.textContent = 'Loading your submission...'; eb.classList.add('show');
@@ -535,7 +546,10 @@
     var e = document.getElementById('lostemail').value.trim(), m = document.getElementById('lostmsg');
     if (!/@iitk\.ac\.in$/i.test(e)) { m.textContent = 'Please enter your @iitk.ac.in address.'; return; }
     m.textContent = 'Sending...';
-    try { var r = await (await fetch(ENDPOINT + '?action=resend&email=' + encodeURIComponent(e))).json(); m.textContent = r.message; }
+    try { var r = await (await fetch(ENDPOINT + '?action=resend&email=' + encodeURIComponent(e) + '&captcha=' + encodeURIComponent(capToken('capbox2')))).json();
+      capReset('capbox2');
+      if (!r.ok && r.needCaptcha) await capShow('capbox2');
+      m.textContent = r.message; }
     catch(err) { m.textContent = 'Could not reach the server. Please try again.'; }
   }
 
@@ -550,6 +564,46 @@
 
 
 
+
+  function showPending(r){
+    document.getElementById('d-tick').style.display='none'; document.getElementById('d-ok').style.display='none';
+    document.getElementById('d-mail').style.display=''; document.getElementById('d-pending').style.display='';
+    document.getElementById('d-pmsg').textContent = r.message;
+    document.getElementById('f').style.display='none'; document.getElementById('msg').className='msg';
+    var dn=document.getElementById('done'); dn.classList.add('show'); dn.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  // keep tokens out of the address bar and browser history
+  (function(){
+    var q=new URLSearchParams(location.search), e=q.get('edit'), c=q.get('confirm');
+    if (e || c) { try { if (e) sessionStorage.setItem('rsdEdit', e); if (c) sessionStorage.setItem('rsdConfirm', c); } catch(x){}
+      history.replaceState(null, '', location.pathname + '#submit'); }
+  })();
+  // confirmation link from the email
+  (async function(){
+    var c=null; try { c=sessionStorage.getItem('rsdConfirm'); sessionStorage.removeItem('rsdConfirm'); } catch(x){}
+    if (!c) return;
+    document.getElementById('submit').classList.add('in');
+    var eb=document.getElementById('editbar'); eb.textContent='Confirming your submission...'; eb.classList.add('show');
+    document.getElementById('submit').scrollIntoView({block:'start'});
+    try {
+      var r = await (await fetch(ENDPOINT + '?action=confirm&token=' + encodeURIComponent(c))).json();
+      if (!r.ok) { eb.textContent = r.message; return; }
+      eb.classList.remove('show');
+      confirmDone(r, {title:r.title, name:r.name, preference:r.preference, email:r.email});
+      document.querySelector('#done h3').textContent = r.already ? 'Already confirmed' : 'Abstract confirmed';
+    } catch(x) { eb.textContent='Could not reach the server. Please reload the page to try again.'; }
+  })();
+
+  // human check: loaded and shown only when the server reports unusual traffic
+  var SITEKEY='6LfdQUUuAAAAANdAgcUCnRk2MF1QFIvR8ITxRoll', capW={}, capLoading=null;
+  function capLoad(){ if (window.grecaptcha && grecaptcha.render) return Promise.resolve();
+    if (!capLoading) capLoading = new Promise(function(res){ window.capOnload=res; var s=document.createElement('script');
+      s.src='https://www.google.com/recaptcha/api.js?onload=capOnload&render=explicit'; s.async=true; document.head.appendChild(s); });
+    return capLoading; }
+  async function capShow(id){ await capLoad(); var el=document.getElementById(id); el.style.display='';
+    if (capW[id]===undefined) capW[id]=grecaptcha.render(el,{sitekey:SITEKEY}); }
+  function capToken(id){ try { return capW[id]!==undefined ? grecaptcha.getResponse(capW[id]) : ''; } catch(e){ return ''; } }
+  function capReset(id){ try { if (capW[id]!==undefined) grecaptcha.reset(capW[id]); } catch(e){} }
 </script>
 </body>
 </html>
