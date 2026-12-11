@@ -177,7 +177,9 @@
   .dl{max-width:520px;margin:22px auto 0;text-align:left;border-top:1px solid var(--line)}
   .dl div{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
   .dl dt,.dl b{color:var(--ink2);font-weight:600}
-  .next{max-width:560px;margin:22px auto 0;color:var(--ink2);font-size:15.5px}
+  .done .next{max-width:560px;margin:22px auto 0;color:var(--ink2);font-size:15.5px;text-align:center}
+  .done .lead{margin:8px auto 0;text-align:center}
+  .done .warn{margin:14px auto 0}
   .dbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
   .btn.light{background:#fff;color:var(--maroon);border:1.5px solid var(--maroon);box-shadow:none}
   .btn.light:hover{background:#fbf1f0}
@@ -384,10 +386,10 @@
       <div><b>Confirmation</b><span>sent to <span id="d-email"></span></span></div>
     </div>
     <div class="warn" id="d-warn"></div>
-    <p class="next">You will hear in early February whether your abstract is selected for an oral or a poster presentation. Need to fix something? Submit again with the same email before 20 January; the new version replaces this one.</p>
+    <p class="next">You will hear in early February whether your abstract is selected for an oral or a poster presentation. Need to change something later? Use the edit link in your acknowledgement email, any time before 20 January.</p>
     <div class="dbtns">
       <a class="btn" href="#top">Back to the RSD page</a>
-      <button class="btn light" type="button" onclick="again()">Submit a corrected version</button>
+      <button class="btn light" type="button" onclick="again()">Edit this submission</button>
     </div>
   </div>
 </section>
@@ -520,7 +522,7 @@
     document.getElementById('submit').classList.add('in');
     try {
       var r = await (await fetch(ENDPOINT + '?action=get&token=' + encodeURIComponent(t))).json();
-      if (!r.ok) { eb.textContent = r.message; document.getElementById('lost').open = true; return; }
+      if (!r.ok) { eb.textContent = r.message; document.getElementById('lost').open = true; document.getElementById('submit').scrollIntoView({behavior:'smooth', block:'start'}); return; }
       var f = document.getElementById('f');
       ['name','email','roll','programme','supervisor','title','authors'].forEach(function(k){ if (f[k]) f[k].value = r[k] || ''; });
       ['preference','oncampus'].forEach(function(k){ var el = f.querySelector('input[name='+k+'][value="'+String(r[k]).replace(/"/g,'\\"')+'"]'); if (el) el.checked = true; });
