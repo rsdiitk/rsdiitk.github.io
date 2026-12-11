@@ -383,7 +383,7 @@
     <div id="d-pending" style="display:none"><h3>Check your email</h3><p class="lead" style="margin:10px auto 0;text-align:center;max-width:560px" id="d-pmsg"></p>
       <p class="next">Did not get it? Look in the spam folder, or use "Already submitted? Get your edit link" with the same address. The link expires after 48 hours.</p></div>
     <div id="d-ok">
-    <h3>Abstract received</h3>
+    <h3 id="d-head">Abstract received</h3>
     <p class="lead" style="margin:8px auto 0">Thank you for submitting to Research Scholars' Day 2027.</p>
     <div class="sid" id="d-id">RSD27-000</div>
     <div class="sidl">Your submission ID: please keep it</div>
@@ -491,6 +491,8 @@
   }
 
   function confirmDone(r, d){
+    document.getElementById('d-tick').style.display=''; document.getElementById('d-ok').style.display='';
+    document.getElementById('d-mail').style.display='none'; document.getElementById('d-pending').style.display='none';
     document.getElementById('d-id').textContent = r.id;
     document.getElementById('d-title').textContent = d.title || '';
     document.getElementById('d-name').textContent = d.name || '';
@@ -498,8 +500,8 @@
     document.getElementById('d-email').textContent = (d.email || '').toLowerCase();
     var w = document.getElementById('d-warn'), extra = (r.message || '').match(/\((.*)\)/);
     if (extra) { w.textContent = extra[1]; w.style.display = 'block'; } else { w.style.display = 'none'; }
-    if (/replaced/.test(r.message || '')) document.querySelector('#done h3').textContent = 'New version received';
-    else document.querySelector('#done h3').textContent = 'Abstract received';
+    if (/replaced/.test(r.message || '')) document.getElementById('d-head').textContent = 'New version received';
+    else document.getElementById('d-head').textContent = 'Abstract received';
     document.getElementById('f').style.display = 'none';
     document.getElementById('msg').className = 'msg';
     var dn = document.getElementById('done'); dn.classList.add('show');
@@ -590,7 +592,7 @@
       if (!r.ok) { eb.textContent = r.message; return; }
       eb.classList.remove('show');
       confirmDone(r, {title:r.title, name:r.name, preference:r.preference, email:r.email});
-      document.querySelector('#done h3').textContent = r.already ? 'Already confirmed' : 'Abstract confirmed';
+      document.getElementById('d-head').textContent = r.already ? 'Already confirmed' : 'Abstract confirmed';
     } catch(x) { eb.textContent='Could not reach the server. Please reload the page to try again.'; }
   })();
 
