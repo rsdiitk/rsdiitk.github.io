@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSD 2027 | Research Scholars' Day, Earth Sciences, IIT Kanpur</title>
+<meta name="description" content="Research Scholars' Day 2027, Department of Earth Sciences, IIT Kanpur. 28 February 2027. Abstracts due 20 January 2027.">
+<link rel="icon" href="assets/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17202c; --ink2:#5b6573; --line:#e3e6ea; --bg:#f4f2ef; --card:#fff;
+    --maroon:#8c1d18; --maroon2:#a8322b; --rose:#f2b8b0; --gold:#e8b65a; --navy:#0f2140; --navy2:#1b3561;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--maroon)}
+
+  /* ---------- sticky bar ---------- */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 20px;background:rgba(15,33,64,.92);backdrop-filter:blur(8px);color:#fff;transform:translateY(-100%);transition:transform .3s}
+  .bar.show{transform:none}
+  .bar .t{font:700 17px "Source Serif 4",Georgia,serif;letter-spacing:.2px}
+  .bar .t span{color:var(--rose)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;text-decoration:none;font-weight:600;
+    border-radius:999px;padding:11px 20px;box-shadow:0 6px 18px rgba(140,29,24,.35);transition:transform .15s,background .15s}
+  .btn:hover{background:var(--maroon2);transform:translateY(-1px)}
+  .btn.sm{padding:8px 16px;font-size:14.5px;box-shadow:none}
+  .btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.55);box-shadow:none}
+  .btn.ghost:hover{background:rgba(255,255,255,.2)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;flex-direction:column;overflow:hidden;background:var(--navy)}
+  .hero .bg{position:absolute;inset:-4%;background:url('assets/hero.jpg') center 35%/cover no-repeat;animation:kb 28s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,1%)}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(8,18,36,.78) 0%,rgba(8,18,36,.35) 40%,rgba(8,18,36,.55) 70%,rgba(8,18,36,.95) 100%)}
+  .hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;max-width:1040px;width:100%;margin:0 auto;padding:22px 22px 40px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:64px;height:64px;flex:none}
+  .brand .rule{width:1px;align-self:stretch;background:rgba(255,255,255,.55)}
+  .brand .hi{font:500 14px "Noto Sans Devanagari",sans-serif;opacity:.92}
+  .brand .en{font-size:15px;font-weight:500}
+  .brand .dept{font-size:15px;font-weight:700}
+  .center{margin:auto 0;padding:48px 0 24px}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;padding:6px 12px;
+    border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.08)}
+  h1{margin:18px 0 0;font:800 clamp(40px,7vw,76px)/1.02 "Source Serif 4",Georgia,serif;letter-spacing:-.8px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+  h1 .yr{display:block;font-size:clamp(64px,13vw,150px);letter-spacing:-2px}
+  h1 .yr span{color:var(--rose)}
+  .tag{max-width:600px;margin:14px 0 0;font-size:clamp(16px,2vw,19px);opacity:.92}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .actions .btn{padding:14px 26px;font-size:16.5px}
+
+  /* countdown */
+  .count{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;align-items:flex-end}
+  .count .lbl{width:100%;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+  .unit{min-width:78px;text-align:center;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px)}
+  .unit b{display:block;font:700 34px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+  .unit small{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:.8}
+  .scroll{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);color:#fff;opacity:.7;font-size:22px;text-decoration:none;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+  .credit{position:absolute;right:12px;bottom:8px;z-index:2;font-size:11px;opacity:.55}
+
+  /* ---------- sections ---------- */
+  section.s{max-width:1040px;margin:0 auto;padding:72px 22px 0}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--maroon2)}
+  h2{margin:6px 0 0;font:700 clamp(28px,4vw,40px)/1.15 "Source Serif 4",Georgia,serif;color:var(--navy);letter-spacing:-.3px}
+  .lead{max-width:720px;color:var(--ink2);font-size:17px;margin:12px 0 0}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(15,33,64,.04),0 10px 28px rgba(15,33,64,.06);
+    transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,33,64,.05),0 16px 36px rgba(15,33,64,.10)}
+  .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;margin-bottom:14px}
+  .ic svg{width:24px;height:24px}
+  .card h3{margin:0 0 6px;font:700 19px "Source Serif 4",Georgia,serif;color:var(--navy)}
+  .card p{margin:0;color:var(--ink2);font-size:15.5px}
+
+  /* steps */
+  .steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+  .step{position:relative;padding-top:56px}
+  .step::before{counter-increment:st;content:counter(st);position:absolute;top:18px;left:24px;width:32px;height:32px;border-radius:50%;
+    background:var(--navy);color:#fff;display:grid;place-items:center;font:700 15px Inter,sans-serif}
+  .tpl{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--maroon);
+    color:var(--maroon);text-decoration:none;font-weight:600}
+  .tpl:hover{background:#fbf1f0}
+
+  /* timeline */
+  .tl{position:relative;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tl::before{content:"";position:absolute;top:21px;left:8%;right:8%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--maroon2),var(--gold),var(--navy2))}
+  .tli{position:relative;text-align:center;padding:0 8px}
+  .dot{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--maroon2);display:grid;place-items:center;
+    font:700 13px Inter,sans-serif;color:var(--maroon2);position:relative;z-index:1}
+  .tli:nth-child(2) .dot{border-color:var(--gold);color:#9a6b12}
+  .tli:nth-child(3) .dot{border-color:var(--navy2);color:var(--navy2);background:var(--navy2);color:#fff}
+  .tli .d{margin-top:12px;font:700 20px "Source Serif 4",Georgia,serif;color:var(--navy)}
+  .tli .w{color:var(--ink2);font-size:15px}
+
+  /* stats band */
+  .band{margin-top:80px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#3a1d2e 100%);color:#fff}
+  .band-in{max-width:1040px;margin:0 auto;padding:56px 22px}
+  .band .eyebrow{color:var(--rose)}
+  .band h2{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .stat{padding:22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  .stat b{display:block;font:800 clamp(44px,6vw,64px)/1 "Source Serif 4",Georgia,serif;color:#fff}
+  .stat span{opacity:.82}
+
+  /* final cta */
+  .final{text-align:center;padding:80px 22px 30px;max-width:760px;margin:0 auto}
+  .final .btn{padding:15px 30px;font-size:17px;margin-top:22px}
+  footer{text-align:center;color:var(--ink2);font-size:13.5px;padding:40px 16px 40px;border-top:1px solid var(--line);margin-top:60px}
+  footer img{width:40px;height:40px;opacity:.85;filter:invert(1) brightness(.35)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.hero .bg,.scroll{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:820px){
+    .grid3,.steps{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr 1fr}
+  }
+  @media (max-width:600px){
+    .grid3,.grid2,.steps,.stats{grid-template-columns:1fr}
+    .tl{grid-template-columns:1fr;gap:26px}
+    .tl::before{top:22px;bottom:22px;left:21px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--maroon2),var(--gold),var(--navy2))}
+    .tli{display:grid;grid-template-columns:44px 1fr;gap:0 16px;text-align:left;padding:0}
+    .tli .dot{margin:0;grid-row:span 2}
+    .tli .d{margin-top:0}
+    .brand img{width:48px;height:48px}.brand .en,.brand .dept{font-size:13.5px}
+    .unit{min-width:66px}.unit b{font-size:28px}
+    .bar .t{font-size:15px}
+  }
+
+  /* form */
+  .formwrap{max-width:820px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .fgrid .full{grid-column:1/-1}
+  form label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px;color:var(--ink)}
+  form label small{font-weight:400;color:var(--ink2)}
+  form input[type=text],form input[type=email],form select,form textarea{width:100%;padding:11px 13px;border:1px solid #cfd5dc;border-radius:10px;font:inherit;background:#fff}
+  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--maroon2);box-shadow:0 0 0 3px rgba(168,50,43,.15)}
+  form textarea{min-height:72px;resize:vertical}
+  .radio{display:flex;gap:10px;flex-wrap:wrap}
+  .radio label{font-weight:500;margin:0;display:flex;gap:8px;align-items:center;border:1px solid #cfd5dc;border-radius:10px;padding:9px 13px;cursor:pointer;background:#fff}
+  .radio label:has(input:checked){border-color:var(--maroon2);background:#fbf1f0}
+  .fh{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:700 19px "Source Serif 4",Georgia,serif;color:var(--navy)}
+  .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--maroon);color:#fff;font:600 13px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+  .fcard{margin-top:18px}
+  .file{border:1.5px dashed #c3cad3;border-radius:12px;padding:14px;background:#fafbfc}
+  .file input{width:100%;font:inherit;font-size:14.5px}
+  .sendbtn{margin-top:22px;width:100%;border:0;cursor:pointer;justify-content:center;font:600 17px Inter,sans-serif;padding:15px 22px}
+  .sendbtn:disabled{opacity:.6;cursor:wait}
+  .msg{margin-top:16px;padding:13px 15px;border-radius:10px;display:none}
+  .msg.err{display:block;background:#fdeeee;color:#a32020}
+  .msg.ok{display:block;background:#eaf6ee;color:#1d6b35}
+  .note{color:var(--ink2);font-size:13.5px;margin:12px 0 0;text-align:center}
+  @media (max-width:600px){.fgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="t"><span>RSD</span> 2027 · Earth Sciences, IIT Kanpur</div>
+  <a class="btn sm" href="#submit">Submit abstract</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="bg" role="img" aria-label="Himalayan peaks"></div>
+  <div class="hero-in">
+    <div class="brand">
+      <img src="assets/emblem.svg" alt="IIT Kanpur emblem">
+      <div class="rule"></div>
+      <div>
+        <div class="hi">भारतीय प्रौद्योगिकी संस्थान कानपुर</div>
+        <div class="en">Indian Institute of Technology Kanpur</div>
+        <div class="dept">Department of Earth Sciences</div>
+      </div>
+    </div>
+
+    <div class="center">
+      <span class="kicker">Call for abstracts · 28 February 2027</span>
+      <h1>Research Scholars' Day<span class="yr"><span>RSD</span> 2027</span></h1>
+      <p class="tag">The Department's annual day for student research: talks, posters and invited guests, all in one day.</p>
+      <div class="actions">
+        <a class="btn" href="#submit">Submit your abstract &rarr;</a>
+        <a class="btn ghost" href="https://drive.google.com/file/d/15hLlWUP6YZAB7wtP-T7BYwKQdYQdbhUH/view?usp=sharing" target="_blank" rel="noopener">&#8595; Abstract template</a>
+      </div>
+      <div class="count" id="count" aria-live="polite">
+        <div class="lbl" id="countlbl">Abstracts close in</div>
+        <div class="unit"><b id="cd">--</b><small>days</small></div>
+        <div class="unit"><b id="ch">--</b><small>hours</small></div>
+        <div class="unit"><b id="cm">--</b><small>min</small></div>
+        <div class="unit"><b id="cs">--</b><small>sec</small></div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll" href="#who" aria-label="Scroll down">&#8964;</a>
+  <div class="credit">Photo: Arbaz Pathan</div>
+</header>
+
+<section class="s rv" id="who">
+  <div class="eyebrow">Who should submit</div>
+  <h2>Your research, on the department's stage</h2>
+  <p class="lead">About 10 to 12 oral presentations (10 to 12 minutes each) and as many posters as are submitted.</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+      <h3>All students</h3>
+      <p>BS, MS, M.Tech and PhD students of the Department, especially those who have done a thesis, UGP or internship project.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></div>
+      <h3>Senior PhD students</h3>
+      <p>Third year onward: submission is expected of you.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+      <h3>Away on the day?</h3>
+      <p>Submit for a poster anyway, and ask a lab colleague to present it on 28 February.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s rv" id="how">
+  <div class="eyebrow">How to submit</div>
+  <h2>Four steps, about ten minutes</h2>
+  <div class="steps">
+    <div class="card step"><h3>Use the template</h3><p>One A4 page, at most one figure and three references.</p></div>
+    <div class="card step"><h3>Save as PDF</h3><p>The PDF is required. The Word file is optional.</p></div>
+    <div class="card step"><h3>Upload on the portal</h3><p>No sign-in needed: use your @iitk.ac.in email and choose oral or poster.</p></div>
+    <div class="card step"><h3>Get your ID</h3><p>You receive a submission ID by email. Resubmit any time before the deadline; the latest version counts.</p></div>
+  </div>
+  <a class="tpl" href="https://drive.google.com/file/d/15hLlWUP6YZAB7wtP-T7BYwKQdYQdbhUH/view?usp=sharing" target="_blank" rel="noopener">&#8595;&nbsp; Download the abstract template</a>
+</section>
+
+<section class="s rv" id="dates">
+  <div class="eyebrow">Important dates</div>
+  <h2>The road to 28 February</h2>
+  <div class="tl">
+    <div class="tli"><div class="dot">20</div><div class="d">20 January 2027</div><div class="w">Abstract submission closes, 11:59 PM IST</div></div>
+    <div class="tli"><div class="dot">Feb</div><div class="d">Early February</div><div class="w">Oral or poster decisions, with presentation guidelines</div></div>
+    <div class="tli"><div class="dot">28</div><div class="d">28 February 2027</div><div class="w">Research Scholars' Day</div></div>
+  </div>
+</section>
+
+
+<section class="s rv formwrap" id="submit">
+  <div class="eyebrow">Submit</div>
+  <h2>Submit your abstract</h2>
+  <p class="lead">Closes 20 January 2027, 11:59 PM IST. To replace an earlier submission, submit again with the same email address.</p>
+  <form id="f" onsubmit="send(event)">
+    <div class="card fcard">
+      <div class="fh"><span class="num">1</span>About you</div>
+      <div class="fgrid">
+        <div class="full"><label>Full name</label><input type="text" name="name" required></div>
+        <div><label>IITK email <small>(@iitk.ac.in)</small></label><input type="email" name="email" required pattern=".+@iitk\.ac\.in" title="Please use your @iitk.ac.in address"></div>
+        <div><label>Roll number</label><input type="text" name="roll" required></div>
+        <div><label>Programme</label>
+          <select name="programme" required><option value="">Choose</option><option>BS</option><option>MS</option><option>M.Tech</option><option>PhD</option></select></div>
+        <div><label>Supervisor(s)</label><input type="text" name="supervisor" required></div>
+      </div>
+    </div>
+    <div class="card fcard">
+      <div class="fh"><span class="num">2</span>About the abstract</div>
+      <label>Title <small>(as in the PDF)</small></label><textarea name="title" required></textarea>
+      <label>Authors <small>(as in the PDF, presenting author first, separated by commas; no affiliations)</small></label><input type="text" name="authors" required>
+      <label>Presentation preference</label>
+      <div class="radio">
+        <label><input type="radio" name="preference" value="Oral" required> Oral</label>
+        <label><input type="radio" name="preference" value="Poster"> Poster</label>
+        <label><input type="radio" name="preference" value="Either"> Either</label>
+      </div>
+      <label>Will you be on campus on 28 February 2027?</label>
+      <div class="radio">
+        <label><input type="radio" name="oncampus" value="Yes" required> Yes</label>
+        <label><input type="radio" name="oncampus" value="No (a lab colleague will present the poster)"> No, a lab colleague will present the poster</label>
+      </div>
+    </div>
+    <div class="card fcard">
+      <div class="fh"><span class="num">3</span>Files</div>
+      <label>Abstract PDF <small>(required, one page, up to 10 MB)</small></label>
+      <div class="file"><input type="file" name="pdf" accept="application/pdf,.pdf" required></div>
+      <label>Word file <small>(optional, .docx)</small></label>
+      <div class="file"><input type="file" name="doc" accept=".doc,.docx"></div>
+      <button class="btn sendbtn" id="btn" type="submit">Submit abstract</button>
+      <div id="msg" class="msg" aria-live="polite"></div>
+      <p class="note">You will get an acknowledgement with a submission ID at your IITK email.</p>
+    </div>
+  </form>
+</section>
+
+<div class="band rv">
+  <div class="band-in">
+    <div class="eyebrow">RSD 2026 in numbers</div>
+    <h2>Last year's Research Scholars' Day</h2>
+    <div class="stats">
+      <div class="stat"><b data-n="47">47</b><span>abstracts submitted</span></div>
+      <div class="stat"><b data-n="8">8</b><span>oral presentations</span></div>
+      <div class="stat"><b data-n="39">39</b><span>posters</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="final rv">
+  <div class="eyebrow">Ready?</div>
+  <h2>Submit your abstract by 20 January</h2>
+  <a class="btn" href="#submit">Go to the submission portal &rarr;</a>
+  <p class="lead" style="margin:18px auto 0">Questions? Write to the Technical Committee, RSD 2027, at <a href="mailto:snandan@iitk.ac.in">snandan@iitk.ac.in</a>.</p>
+</div>
+
+<footer>
+  <img src="assets/emblem.svg" alt=""><br>
+  Department of Earth Sciences, Indian Institute of Technology Kanpur
+</footer>
+
+<script>
+  // countdown to 20 Jan 2027 23:59 IST
+  (function(){
+    var end = new Date('2027-01-20T23:59:00+05:30').getTime();
+    function pad(n){return (n<10?'0':'')+n}
+    function tick(){
+      var ms = end - Date.now();
+      if (ms <= 0){ document.getElementById('count').innerHTML = '<div class="lbl">Abstract submission has closed</div>'; return; }
+      var s = Math.floor(ms/1000);
+      document.getElementById('cd').textContent = Math.floor(s/86400);
+      document.getElementById('ch').textContent = pad(Math.floor(s%86400/3600));
+      document.getElementById('cm').textContent = pad(Math.floor(s%3600/60));
+      document.getElementById('cs').textContent = pad(s%60);
+      setTimeout(tick, 1000);
+    }
+    tick();
+  })();
+  // sticky bar after the hero
+  (function(){
+    var bar = document.getElementById('bar'), hero = document.getElementById('top');
+    function f(){ bar.classList.toggle('show', window.scrollY > hero.offsetHeight - 80); }
+    window.addEventListener('scroll', f, {passive:true}); f();
+  })();
+  // reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // submission: posts to the RSD portal back end (Google Apps Script)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRAGCvRNkS1xwvLUiw3NwdTj9Z5TcXj2ZY40Pc46EtE93tvr-VsV-h1VFMKkMmodQmPQ/exec';
+  function readFile(input){
+    return new Promise(function(res,rej){
+      var file = input.files[0]; if(!file) return res(null);
+      if (file.size > 10*1024*1024) return rej(new Error('big'));
+      var r = new FileReader();
+      r.onload = function(){ res({name:file.name, mime:file.type, data:String(r.result).split(',')[1]}); };
+      r.onerror = rej; r.readAsDataURL(file);
+    });
+  }
+  function show(cls,text){ var m=document.getElementById('msg'); m.className='msg '+cls; m.textContent=text; }
+  async function send(e){
+    e.preventDefault();
+    var f=e.target, btn=document.getElementById('btn');
+    btn.disabled=true; btn.textContent='Uploading...'; show('','');
+    function done(){ btn.disabled=false; btn.textContent='Submit abstract'; }
+    var data={};
+    new FormData(f).forEach(function(v,k){ if(typeof v==='string') data[k]=v; });
+    try { data.pdf=await readFile(f.pdf); data.doc=await readFile(f.doc); }
+    catch(err){ done(); show('err', err.message==='big' ? 'Each file must be 10 MB or smaller.' : 'Could not read the file. Please try again.'); return; }
+    try {
+      var resp = await fetch(ENDPOINT, {method:'POST', body:JSON.stringify(data)});
+      var r = await resp.json();
+      done();
+      if (r.ok) { show('ok', r.message+' Submission ID: '+r.id+'. An acknowledgement is on its way to your email.'); f.reset(); }
+      else show('err', r.message);
+    } catch(err) { done(); show('err','Could not reach the submission server. Please check your connection and try again.'); }
+  }
+</script>
+</body>
+</html>
